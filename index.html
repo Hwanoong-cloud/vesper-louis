@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171715"><title>Vesper · Les Bains de Belrive</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="./src/style.css">
+</head><body>
+<canvas id="scene" tabindex="0" aria-label="First-person pool hall"></canvas>
+<canvas id="wide" hidden></canvas><div id="veil"></div>
+<div id="loading"><strong>Vesper</strong><span id="status">Opening the baths</span><progress></progress></div>
+<main id="welcome" hidden>
+ <div class="title"><h1>Vesper</h1><div class="picker"><select id="location" aria-label="Starting point"></select></div></div>
+ <button id="explore" class="light"><svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>Explore</button>
+ <div class="keys"><b>WASD</b> Walk <b>Mouse</b> Look <b>F</b> Flashlight <b>Esc</b> Pause</div>
+</main>
+<button id="settings" aria-label="Camera and lighting" hidden><svg viewBox="0 0 24 24"><path d="M2 6h5m5 0h10M2 17h11m5 0h4"/><circle cx="9.5" cy="6" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg></button>
+<aside id="panel" hidden>
+ <header><small>VESPER</small><button id="close" aria-label="Close settings">×</button></header>
+ <h2>Camera &amp; light</h2>
+ <label><span>Exposure <output id="ev">0 EV</output></span><input id="exposure" type="range" min="-3" max="3" step=".1" value="0"></label>
+ <label>Bodycam lens<input id="lens" type="range" min="0" max="1" step=".01" value="1"></label>
+ <label>Body movement<input id="motion" type="range" min="0" max="1" step=".01" value=".85"></label>
+ <label>Quality<select id="quality"><option>Performance</option><option>Smooth</option><option>Balanced</option><option selected>Native</option><option>Ultra</option></select></label>
+ <div class="line"><button id="save"><svg viewBox="0 0 24 24"><path d="M2 6h5l2-3h6l2 3h5v15H2z"/><circle cx="12" cy="13" r="4"/></svg>Save still</button><output id="res"></output></div>
+ <div id="capture" hidden><a id="stillFile" download="Vesper.jpg"><img alt="Captured image"><span>Download JPEG</span></a><button id="dismiss" aria-label="Dismiss image">×</button></div>
+ <label>Sharpness<input id="sharp" type="range" min="0" max="1.5" step=".05" value=".85"></label>
+ <label>Flashlight<input id="flash" type="checkbox"></label>
+ <label>Bounced light<input id="gi" type="checkbox" checked></label>
+ <label>Light shafts<input id="shafts" type="checkbox" checked></label>
+ <label>Reflections<input id="reflects" type="checkbox" checked></label>
+ <label>People · NPC<input id="people" type="checkbox" checked></label>
+ <label>Sound<input id="sound" type="checkbox" checked></label>
+ <label>HDR output<input id="hdr" type="checkbox"></label>
+ <output id="format">16-bit scene · SDR output</output>
+ <p>WASD to walk · Mouse or arrows to look<br>Shift to hurry · C to crouch · Esc to pause<br>E to talk or climb · F for flashlight · G for bounced light<br>Shift + F for full screen</p>
+ <footer><button id="restart">Start over</button><button class="light" id="resume">Resume</button></footer>
+</aside>
+<div id="touch" hidden><div id="stick"><i></i></div><button id="torch">F</button><button id="climb">E</button></div>
+<div id="dialogue" hidden lang="ko" role="status"><strong></strong><span></span><small></small></div>
+<div id="hint" hidden></div>
+<script type="module" src="./src/main.js"></script></body></html>

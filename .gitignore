@@ -1,0 +1,8 @@
+node_modules/
+.compiler/
+dist/
+.bake/
+*.log
+!public/
+!public/gi.bin
+release/

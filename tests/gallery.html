@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Vesper · Lighting review</title>
+<style>body{margin:0;background:#151311;color:#efdec5;font:12px system-ui}section{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}img{width:100%;display:block}output{padding:10px;display:block}</style>
+<output id="result">Rendering the 19 arrival views…</output><section id="shots"></section>
+<script type="module">
+import {Walk} from '../src/walk.js'
+import {loadLouis} from '../src/louis.js'
+import {Engine} from '../src/engine.js'
+import {views} from '../src/plan.js'
+const result=document.getElementById('result'),shots=document.getElementById('shots')
+try{
+ const canvas=document.createElement('canvas')
+ let renderer=new Engine(canvas,new Uint8Array(await(await fetch('../gi.bin')).arrayBuffer()),await loadLouis('../Louis.glb'))
+ let p=new Walk(renderer,()=>{},()=>{})
+ renderer.resize(3,640,360,1)
+ let signatures=new Set()
+ for(let [id,v] of views.entries()){
+  p.start(id);renderer.draw(.016,{gi:true,flash:false,shafts:true,reflects:true,sharp:.85,lens:1,exposure:0},p)
+  let pic=new Image(),figure=document.createElement('div')
+  pic.src=canvas.toDataURL('image/jpeg',.91)
+  signatures.add(pic.src)
+  await pic.decode()
+  if(!pic.naturalWidth||pic.src.length<8000)throw Error('Blank image '+id)
+  figure.append(pic,document.createTextNode((id+1)+' · '+v[0]));shots.append(figure)
+  result.textContent=signatures.size+' / '+views.length+' distinct JPEG views'
+  await new Promise(r=>requestAnimationFrame(r))
+ }
+}catch(e){result.textContent=String(e);throw e}
+</script></html>

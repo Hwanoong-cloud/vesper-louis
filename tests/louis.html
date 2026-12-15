@@ -1,0 +1,32 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Vesper · Louis / Costume & motion</title>
+<style>body{margin:0;background:#161b1e;color:#fff;font:14px sans-serif}section{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}img{width:100%}pre{white-space:pre-wrap}</style>
+<section></section><pre>Loading…</pre>
+<script type=module>
+import {Engine} from '../src/engine.js'
+import {loadLouis} from '../src/louis.js'
+import {Walk} from '../src/walk.js'
+const out=document.querySelector('pre')
+try {
+ const canvas=document.createElement('canvas')
+ const engine=new Engine(canvas,new Uint8Array(await (await fetch('../gi.bin')).arrayBuffer()),await loadLouis('../Louis.glb'))
+ const player=new Walk(engine,()=>{},()=>{})
+ player.start(0)
+ const gallery=document.querySelector('section')
+ engine.resize(3,570,810,1)
+ const people=engine.people,p=people.list[0]
+ const rig=people.rigs[0]
+ const pose=rig.update
+ const opts={gi:true,flash:false,shafts:true,reflects:true,sharp:.85,lens:1,exposure:0,people:true}
+ for(const [angle,dist,y,greet,speed,travel,time] of [[0,.418,1.612,0,0,0,.8],[.32,1.64,.94,1,0,0,.63],[1.42,1.65,.93,0,1,.09,1],[-.61,.72,1.47,1,0,0,1.51],[0,1.64,.94,0,1,.38,1],[-2.69,1.64,.94,0,1,.53,1]]){
+  rig.update=()=>pose({...p,heading:-.78,tilt:0,look:0,speed,travel,greet,talk:!!greet},time)
+  player.yaw=-.78+angle;player.pitch=player.roll=0
+  player.x=p.x+dist*Math.sin(player.yaw);player.z=p.z+dist*Math.cos(player.yaw);player.y=y
+  engine.draw(0,opts,player)
+  const img=new Image()
+  img.src=canvas.toDataURL('image/jpeg',.96);gallery.append(img)
+ }
+ out.textContent='Louis · '+Object.keys(rig.bones).length+' bones · '+rig.face[0].morphTargetInfluences.length+' / '+rig.face[1].morphTargetInfluences.length+' morph targets'
+} catch(e){out.textContent=e.stack}
+</script>
